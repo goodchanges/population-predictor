@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/goodchanges/population-predictor.git/static/css/main.fadf78b4.css",
+    "main.js": "/goodchanges/population-predictor.git/static/js/main.a280cc2b.js",
+    "static/js/453.380e5609.chunk.js": "/goodchanges/population-predictor.git/static/js/453.380e5609.chunk.js",
+    "index.html": "/goodchanges/population-predictor.git/index.html",
+    "main.fadf78b4.css.map": "/goodchanges/population-predictor.git/static/css/main.fadf78b4.css.map",
+    "main.a280cc2b.js.map": "/goodchanges/population-predictor.git/static/js/main.a280cc2b.js.map",
+    "453.380e5609.chunk.js.map": "/goodchanges/population-predictor.git/static/js/453.380e5609.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.fadf78b4.css",
+    "static/js/main.a280cc2b.js"
+  ]
+}
