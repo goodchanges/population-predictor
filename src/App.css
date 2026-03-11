@@ -1,38 +1,243 @@
-.App {
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css');
+/* --- Root Variables for a Vibrant, Professional Palette --- */
+:root {
+  /* Main Background */
+  --bg-app: #f4f7f6;
+  /* Main text */
+  --text-main: #34495e;
+  
+  /* Vibrant "Growth" Colors (Ecological feel) */
+  --primary-grow: #1abc9c; /* Vivid Teal */
+  --primary-grow-dark: #16a085;
+  --secondary-grow: #3498db; /* Vivid Blue */
+  
+  /* Accent "Population Pop" Color */
+  --accent-pop: #e67e22; /* Vivid Orange */
+  --accent-pop-dark: #d35400;
+
+  /* Card and Shadow Effects */
+  --card-bg: #ffffff;
+  --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.05);
+  --shadow-deep: 0 10px 20px rgba(0, 0, 0, 0.1);
+  --border-radius-lg: 12px;
+  --border-radius-sm: 6px;
+}
+
+/* --- Global Resets --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif; /* Clean, modern font */
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+.app-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+/* --- Welcome.js Header Styling --- */
+.welcome-header {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: fadeInDown 0.8s ease-out; /* Smooth entrance */
+}
+
+.welcome-header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary-grow) 0%, var(--secondary-grow) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+.welcome-header p {
+  font-size: 1.1rem;
+  color: #7f8c8d;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* --- App.js Form styling (A clean "Card") --- */
+.form-container {
+  background-color: var(--card-bg);
+  padding: 30px;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-deep); /* Professional depth */
+  margin-bottom: 40px;
+  border: 1px solid #edf2f7;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Responsive grid */
+  gap: 20px;
+  align-items: end;
+  animation: scaleIn 0.5s ease-out;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.input-icon-wrapper {
+  position: relative;
+}
+
+.input-icon-wrapper i {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #bdc3c7;
+  transition: color 0.3s;
+}
+
+form input {
+  width: 100%;
+  padding: 12px 12px 12px 45px; /* Leave space for icon */
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif;
+  border: 2px solid #edf2f7;
+  border-radius: var(--border-radius-sm);
+  transition: all 0.3s;
+}
+
+form input:focus {
+  outline: none;
+  border-color: var(--secondary-grow);
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+}
+
+form input:focus + i {
+  color: var(--secondary-grow); /* Icon color changes on focus */
+}
+
+/* The Call-to-Action Button */
+button.calc-button {
+  grid-column: span 3; /* Full width on grid */
+  padding: 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(45deg, var(--accent-pop) 0%, var(--accent-pop-dark) 100%);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 10px rgba(230, 126, 34, 0.3);
+  margin-top: 10px;
+}
+
+button.calc-button:hover {
+  transform: translateY(-2px); /* Interactive lift */
+  box-shadow: 0 6px 15px rgba(230, 126, 34, 0.4);
+}
+
+/* --- User.js Table styling --- */
+.table-container {
+  background-color: var(--card-bg);
+  padding: 30px;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-deep);
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.table-container h2 {
+  font-size: 1.6rem;
+  margin-bottom: 25px;
+  color: #2c3e50;
+  border-bottom: 3px solid #edf2f7;
+  padding-bottom: 10px;
+}
+
+.no-data {
+  text-align: center;
+  color: #7f8c8d;
+  font-style: italic;
+  padding: 40px 0;
+}
+
+table.vibrant-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden; /* For border radius to show */
+  border-radius: var(--border-radius-sm);
+}
+
+table.vibrant-table thead th {
+  background: linear-gradient(135deg, var(--primary-grow) 0%, var(--secondary-grow) 100%);
+  color: white;
+  font-weight: 600;
+  text-align: left;
+  padding: 18px;
+  border: none;
+}
+
+table.vibrant-table tbody td {
+  padding: 18px;
+  border-bottom: 1px solid #edf2f7;
+}
+
+/* Alternating Row colors */
+table.vibrant-table tbody tr:nth-child(even) {
+  background-color: #fbfdff;
+}
+
+/* Add a hover effect to rows for dynamism */
+table.vibrant-table tbody tr:hover {
+  background-color: #f4faff;
+  cursor: pointer;
+}
+
+/* Styling specifically for data types */
+.cell-year {
+  font-weight: 700;
+  color: var(--text-main);
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.cell-start {
+  color: #7f8c8d;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.cell-growth {
+  color: var(--primary-grow); /* Vibrant Green for Growth */
+  font-weight: 600;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.cell-end {
+  color: #2c3e50;
+  font-weight: 600;
 }
 
-.App-link {
-  color: #61dafb;
+/* --- Keyframe Animations --- */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
 }
